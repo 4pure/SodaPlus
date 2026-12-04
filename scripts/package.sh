@@ -1,13 +1,13 @@
 #!/usr/bin/env bash
 # macOS .app + DMG. Usage: bash scripts/package.sh [arm|intel|universal] [--app-only]
-# 默认 universal；默认只打 DMG 到 installers/；--app-only：只发布 .app，不打 DMG
+# 默认 arm；默认只打 DMG 到 installers/；intel / universal 需显式指定；；--app-only：只发布 .app，不打 DMG
 set -euo pipefail
 
 ROOT="$(cd "$(dirname "$0")/.." && pwd)"
 cd "$ROOT"
 
 APP_ONLY=0
-ARCH="universal"
+ARCH="arm"
 for arg in "$@"; do
   case "$arg" in
     --app-only) APP_ONLY=1 ;;
